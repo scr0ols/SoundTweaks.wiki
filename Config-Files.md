@@ -72,17 +72,6 @@ A plain-text list of all sound event IDs registered in the current game instance
 
 ---
 
-## Volume resolution order
-
-When a sound plays, the effective volume is determined as follows:
-
-1. **Volatile mute layer** — set by the mute button in the UI; not persisted to disk; cleared on restart
-2. **Active presets** — if multiple active presets define the sound, the one with the biggest deviation from 1.0 wins
-3. **Base config** — `soundtweaks.json` or `soundtweaks_blocks.json`
-4. **Default** — 1.0 (no change)
-
----
-
 ## Resetting to defaults
 
 To reset all sound volumes to default, delete `soundtweaks.json` (or `soundtweaks_blocks.json` for blocks). The mod will create a new empty file on the next save.
