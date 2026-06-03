@@ -17,7 +17,7 @@ From the main screen, click **Presets** (top bar) to open the sidebar, then clic
 The left side of the screen is a list of all your presets. Each row shows:
 - An **ON/OFF badge** — click to toggle the preset active/inactive
 - The **preset name**
-- The assigned **keyboard shortcut** (if any), shown as e.g. `[I+J+Y]`
+- The assigned **keyboard shortcut** (if any), shown as e.g. `[CTRL+ALT+R]`
 - A **star button** — marks/unmarks the preset as a favorite (appears in the sidebar on the main screen)
 
 Click a preset row to open its detail panel on the right side.
