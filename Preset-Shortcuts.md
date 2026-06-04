@@ -11,8 +11,8 @@ A shortcut consists of up to **3 keys**:
 - Up to 2 **held keys** — keys that must be held down when the trigger is pressed
 
 Examples:
-- `Y` — press Y alone
-- `I+Y` — hold I, then press Y
+- `Ctrl` — press Y alone
+- `Ctrl+Alt` — hold I, then press Y
 - `Ctrl+Alt+R` — hold I and J, then press Y
 
 Any key on the keyboard can be used, including function keys, numpad keys, and modifier keys (Shift, Ctrl, Alt). There is no restriction on which keys can be held vs trigger.
