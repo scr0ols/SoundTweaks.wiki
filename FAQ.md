@@ -56,7 +56,7 @@ If a sound you expect to see is missing and it's not in the above categories, pl
 
 - The shortcut fires on the **rising edge** of the trigger key — press and release the held key(s) first, then tap the trigger
 - Make sure no other mod or the game itself is consuming that key before SoundTweaks checks it
-- Verify the shortcut in the Presets screen (it's shown in brackets next to the preset name, e.g. `[I+J+Y]`)
+- Verify the shortcut in the Presets screen (it's shown in brackets next to the preset name, e.g. `[Ctrl+Alt+R]`)
 
 ---
 

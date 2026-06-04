@@ -13,7 +13,7 @@ A shortcut consists of up to **3 keys**:
 Examples:
 - `Y` — press Y alone
 - `I+Y` — hold I, then press Y
-- `I+J+Y` — hold I and J, then press Y
+- `Ctrl+Alt+R` — hold I and J, then press Y
 
 Any key on the keyboard can be used, including function keys, numpad keys, and modifier keys (Shift, Ctrl, Alt). There is no restriction on which keys can be held vs trigger.
 
@@ -32,7 +32,7 @@ Any key on the keyboard can be used, including function keys, numpad keys, and m
 6. Press **Backspace** to clear the current shortcut
 7. Press **Escape** to cancel without saving
 
-The assigned shortcut is shown next to the preset name in the list, e.g. `[I+J+Y]`.
+The assigned shortcut is shown next to the preset name in the list, e.g. `[Ctrl+Alt+R]`.
 
 ---
 
