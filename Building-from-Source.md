@@ -94,4 +94,4 @@ Defined in `gradle.properties`:
 
 ## License
 
-[CC0-1.0](../LICENSE) — public domain. No restrictions on use, modification, or distribution.
+[CC0-1.0](../LICENSE) — public domain.
