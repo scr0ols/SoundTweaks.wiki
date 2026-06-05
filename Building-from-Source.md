@@ -5,24 +5,26 @@
 - **Java 25** or later (must match the toolchain version in `build.gradle`)
 - **Git**
 
-No other tools are required — the Gradle wrapper is included in the repository.
+No other tools needed — the Gradle wrapper is included in the repo.
 
 ---
 
 ## Steps
 
-```bash
+```
 git clone https://github.com/scr0ols/soundtweaks.git
 cd soundtweaks
 ./gradlew build
 ```
 
 On Windows:
-```cmd
+
+```
 gradlew.bat build
 ```
 
 The output `.jar` is at:
+
 ```
 build/libs/soundtweaks-1.0.0.jar
 ```
@@ -35,11 +37,11 @@ Use the file **without** `-sources` or `-dev` in the name.
 
 To launch a Minecraft client with the mod loaded for testing:
 
-```bash
+```
 ./gradlew runClient
 ```
 
-This starts a Minecraft instance with Fabric Loader, Fabric API, and SoundTweaks loaded. A `run/` directory is created at the project root containing the game data for this environment (separate from your normal `.minecraft`).
+This starts a Minecraft instance with Fabric Loader, Fabric API, and SoundTweaks loaded. A `run/` directory is created at the project root for the game data — separate from your normal `.minecraft`.
 
 ---
 
@@ -83,15 +85,15 @@ src/main/resources/
 
 Defined in `gradle.properties`:
 
-| Dependency | Version |
-|---|---|
-| Minecraft | 26.1.2 |
-| Fabric Loader | 0.19.2 |
-| Fabric Loom | 1.16-SNAPSHOT |
-| Fabric API | 0.150.0+26.1.2 |
+| Dependency    | Version        |
+| ------------- | -------------- |
+| Minecraft     | 26.1.2         |
+| Fabric Loader | 0.19.2         |
+| Fabric Loom   | 1.16-SNAPSHOT  |
+| Fabric API    | 0.150.0+26.1.2 |
 
 ---
 
 ## License
 
-[CC0-1.0](../LICENSE) — public domain.
+[MIT](https://github.com/scr0ols/SoundTweaks/LICENSE)

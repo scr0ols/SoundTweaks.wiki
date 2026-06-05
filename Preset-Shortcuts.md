@@ -7,15 +7,17 @@ Each preset can have a keyboard shortcut assigned to it. Pressing the shortcut t
 ## Shortcut format
 
 A shortcut consists of up to **3 keys**:
+
 - 1 **trigger key** — the key whose press fires the shortcut
 - Up to 2 **held keys** — keys that must be held down when the trigger is pressed
 
 Examples:
-- `Ctrl` — press Y alone
-- `Ctrl+Alt` — hold I, then press Y
-- `Ctrl+Alt+R` — hold I and J, then press Y
 
-Any key on the keyboard can be used, including function keys, numpad keys, and modifier keys (Shift, Ctrl, Alt). There is no restriction on which keys can be held vs trigger.
+- `Ctrl` — press Ctrl alone
+- `Ctrl+Alt` — hold Ctrl, then press Alt
+- `Ctrl+Alt+R` — hold Ctrl and Alt, then press R
+
+Any key can be used, including function keys, numpad keys, and modifier keys (Shift, Ctrl, Alt). There's no restriction on which keys can be held vs trigger.
 
 ---
 
@@ -32,24 +34,24 @@ Any key on the keyboard can be used, including function keys, numpad keys, and m
 6. Press **Backspace** to clear the current shortcut
 7. Press **Escape** to cancel without saving
 
-The assigned shortcut is shown next to the preset name in the list, e.g. `[Ctrl+Alt+R]`.
+The assigned shortcut shows next to the preset name in the list, e.g. `[Ctrl+Alt+R]`.
 
 ---
 
 ## How detection works
 
-The shortcut is checked on every game tick (client-side only). Detection works as follows:
+The shortcut is checked on every game tick (client-side only):
 
-- If the shortcut has held keys: all held keys must be physically held down via `GLFW.glfwGetKey`, and the trigger key must transition from released to pressed (rising edge)
+- If the shortcut has held keys: all held keys must be physically held via `GLFW.glfwGetKey`, and the trigger key must transition from released to pressed (rising edge)
 - If the shortcut has no held keys: only the trigger key's rising edge is checked
 
-This means the shortcut fires once per press, not repeatedly while held.
+The shortcut fires once per press, not repeatedly while held.
 
 ---
 
 ## Notes
 
-- Shortcuts are checked regardless of whether the SoundTweaks screen is open or not — they work any time the game has focus
-- If two presets have the same shortcut, both are toggled simultaneously
+- Shortcuts work any time the game has focus — the SoundTweaks screen doesn't need to be open
+- If two presets share the same shortcut, both toggle simultaneously
 - Shortcuts are saved per-preset in `soundtweaks_presets.json`
-- The shortcut does not conflict with Minecraft's built-in keybinds at the GLFW level, but be mindful of overlap if you assign commonly used keys
+- The shortcut operates at the GLFW level and doesn't conflict with Minecraft's built-in keybinds, but watch out for overlap if you assign commonly used keys

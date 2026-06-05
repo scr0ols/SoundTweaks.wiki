@@ -1,22 +1,22 @@
 # SoundTweaks Wiki
 
-SoundTweaks is a client-side Fabric mod for Minecraft 26.1.2 that lets you control the volume of individual sounds and blocks independently. Every sound event in the game gets its own slider, and you can save different configurations as named presets.
+SoundTweaks is a client-side Fabric mod for Minecraft 26.1.2 that lets you control the volume of individual sounds and blocks independently. Every sound event gets its own slider, and you can save different configurations as named presets.
 
 ---
 
 ## Pages
 
-| Page | What it covers |
-|---|---|
-| [Installation](Installation) | Requirements, how to install |
-| [Main Screen](Main-Screen) | The main sound list, filters, view modes, mute button |
-| [Presets](Presets) | Creating, editing, and using presets |
-| [Preset Shortcuts](Preset-Shortcuts) | Binding keyboard shortcuts to presets |
-| [Import and Export](Import-and-Export) | Sharing config and preset files between instances |
-| [Config Files](Config-Files) | The JSON files, their location, and how to edit them manually |
-| [Sound Categories](Sound-Categories) | What each category contains |
-| [FAQ](FAQ) | Common questions |
-| [Building from Source](Building-from-Source) | How to build the mod locally |
+| Page                                              | What it covers                                                |
+| ------------------------------------------------- | ------------------------------------------------------------- |
+| [Installation](https://github.com/scr0ols/SoundTweaks/wiki/Installation)                 | Requirements, how to install                                  |
+| [Main Screen](https://github.com/scr0ols/SoundTweaks/wiki/Main-Screen)                   | The main sound list, filters, view modes, mute button         |
+| [Presets](https://github.com/scr0ols/SoundTweaks/wiki/Presets)                           | Creating, editing, and using presets                          |
+| [Preset Shortcuts](https://github.com/scr0ols/SoundTweaks/wiki/Preset-Shortcuts)         | Binding keyboard shortcuts to presets                         |
+| [Import and Export](https://github.com/scr0ols/SoundTweaks/wiki/Import-and-Export)       | Sharing config and preset files between instances             |
+| [Config Files](https://github.com/scr0ols/SoundTweaks/wiki/Config-Files)                 | The JSON files, their location, and how to edit them manually |
+| [Sound Categories](https://github.com/scr0ols/SoundTweaks/wiki/Sound-Categories)         | What each category contains                                   |
+| [FAQ](https://github.com/scr0ols/SoundTweaks/wiki/FAQ)                                   | Common questions                                              |
+| [Building from Source](https://github.com/scr0ols/SoundTweaks/wiki/Building-from-Source) | How to build the mod locally                                  |
 
 ---
 
@@ -30,12 +30,12 @@ SoundTweaks is a client-side Fabric mod for Minecraft 26.1.2 that lets you contr
 
 ---
 
-## Summary of features
+## Features
 
 - Per-sound volume sliders (800+ sound events)
 - Per-block volume control for blocks that don't have dedicated sound events
 - Category and object filters + text search
-- Simple View (one entry per sound event) and Detail View (individual sound files)
+- Simple View (sounds grouped by event) and Detail View (individual `.ogg` files within each event)
 - Presets: named sets of volume overrides, toggled independently
 - Keyboard shortcuts to toggle presets without opening the UI (up to 3-key combos)
 - Favorites sidebar for quick preset access from the main screen
