@@ -96,4 +96,4 @@ Defined in `gradle.properties`:
 
 ## License
 
-[MIT](https://github.com/scr0ols/SoundTweaks/blob/main/LICENSE)
+[GPL-3.0](https://github.com/scr0ols/SoundTweaks/blob/main/LICENSE)
