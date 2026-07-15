@@ -48,3 +48,5 @@ Each key maps a translation key to its localised string. The `en_us.json` file i
 4. Open a pull request against the `26.1.2` branch
 
 If your language is already listed above but has missing or incorrect strings, the same process applies — just edit the existing file.
+
+You can also open a [Discussion](https://github.com/scr0ols/SoundTweaks/discussions) to request a translation for a specific language if you'd prefer not to contribute directly.
