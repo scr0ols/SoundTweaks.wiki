@@ -17,6 +17,7 @@ SoundTweaks is a client-side Fabric mod for Minecraft 26.1.2 that lets you contr
 | [Sound Categories](https://github.com/scr0ols/SoundTweaks/wiki/Sound-Categories)         | What each category contains                                   |
 | [FAQ](https://github.com/scr0ols/SoundTweaks/wiki/FAQ)                                   | Common questions                                              |
 | [Building from Source](https://github.com/scr0ols/SoundTweaks/wiki/Building-from-Source) | How to build the mod locally                                  |
+| [Translations](https://github.com/scr0ols/SoundTweaks/wiki/Translations)                 | Supported languages and how to contribute translations        |
 
 ---
 
@@ -42,3 +43,11 @@ SoundTweaks is a client-side Fabric mod for Minecraft 26.1.2 that lets you contr
 - Mute button to silence all currently visible sounds at once
 - Import/export for config files and presets
 - All configuration stored as plain JSON in `.minecraft/config/`
+
+---
+
+## Languages
+
+SoundTweaks ships with translations for **19 languages**: English, German, Spanish (Spain & Mexico), French, Indonesian, Italian, Japanese, Korean, Dutch, Polish, Portuguese (Brazil & Portugal), Russian, Turkish, Ukrainian, Chinese (Simplified & Traditional), and Pirate English.
+
+See the full list on the [Translations](https://github.com/scr0ols/SoundTweaks/wiki/Translations) page, including locale codes and contribution instructions.
