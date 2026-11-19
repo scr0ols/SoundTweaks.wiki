@@ -83,15 +83,7 @@ src/main/resources/
 
 ## Dependencies
 
-Defined in `gradle.properties`:
-
-| Dependency    | Version        |
-| ------------- | -------------- |
-| Minecraft     | 26.1.2         |
-| Fabric Loader | 0.19.2         |
-| Fabric Loom   | 1.16-SNAPSHOT  |
-| Fabric API    | 0.150.0+26.1.2 |
-
+Defined in `gradle.properties`: https://github.com/scr0ols/SoundTweaks/blob/main/gradle.properties
 ---
 
 ## License
