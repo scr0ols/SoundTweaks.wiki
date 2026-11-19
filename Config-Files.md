@@ -29,7 +29,7 @@ If the game crashes before the debounce fires, the last change may not be saved.
 
 Stores per-sound volume overrides. Only sounds that differ from the default (1.0) are written.
 
-```
+```json
 {
   "minecraft:entity.villager.ambient": 0.0,
   "minecraft:block.note_block.harp": 0.5,
@@ -48,7 +48,7 @@ Stores per-sound volume overrides. Only sounds that differ from the default (1.0
 
 Same structure as `soundtweaks.json` but for blocks. Keys are block IDs.
 
-```
+```json
 {
   "minecraft:piston": 0.0,
   "minecraft:observer": 0.3,
@@ -72,7 +72,7 @@ Stores all presets and their state. Presets have an integer `id`, and the active
 
 Settings for sound deduplication. Created with the default values on the first launch.
 
-```
+```json
 {
   "maxPerPosition": 3,
   "maxPerSoundId": 10
@@ -92,7 +92,7 @@ Values must be 1 or higher; anything lower is ignored and the default is used. T
 
 Optional. SoundTweaks doesn't create this file; add it yourself only if you want to rename sounds in the GUI. By default, sound names are generated from the sound ID (for example `minecraft:block.piston.extend` is shown as `Piston (extend)`). This file lets you replace the shown name for specific sounds.
 
-```
+```json
 {
   "minecraft:block.note_block.basedrum": "Note Block (Base Drum)"
 }

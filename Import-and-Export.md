@@ -37,7 +37,8 @@ The file name doesn't matter. SoundTweaks looks at the first entry in the file: 
 
 If the system dialog can't open, the in-game screen opens for the category you currently have selected: the Block config dialog if the **Blocks** category is selected, the Sound config dialog otherwise. In that case the dialog you see decides which config is replaced, not the file contents.
 
-**Warning:** this replaces your current config entirely. Your existing volume settings for the selected config type will be overwritten.
+> [!WARNING]
+> This replaces your current config entirely. Your existing volume settings for the selected config type will be overwritten.
 
 After import, the list refreshes to reflect the imported values.
 
@@ -95,13 +96,14 @@ From the **Presets screen**, click **Open Config Folder** in the footer. This op
 
 ## Manual editing
 
-All config files are formatted JSON and can be edited in any text editor while the game is **closed**.
+> [!IMPORTANT]
+> All config files are formatted JSON and can be edited in any text editor while the game is **closed**.
 
 ### soundtweaks.json / soundtweaks_blocks.json
 
 Simple key-value maps. Keys are sound event IDs or block IDs, values are floats between 0 and 1.
 
-```
+```json
 {
   "minecraft:entity.villager.ambient": 0.0,
   "minecraft:block.piston.extend": 0.3,
@@ -113,7 +115,7 @@ A value of `1.0` means default volume. Entries at `1.0` are not written to the f
 
 ### soundtweaks_presets.json
 
-```
+```json
 {
   "keyCodes": "sdl",
   "presets": [
@@ -149,6 +151,8 @@ Root fields:
 
 Key fields per preset:
 
+<details><summary>Field reference</summary>
+
 - `id`: integer ID, unique per preset. Active and favorite lists refer to presets by ID, so renaming a preset doesn't change its state
 - `name`: display name
 - `colorIndex`: index into the built-in colour palette (0–17), or 18 for custom
@@ -157,5 +161,7 @@ Key fields per preset:
 - `shortcutHeldKey` / `shortcutHeldKey2`: SDL scancodes for held keys (0 = unused)
 - `sounds`: map of sound event ID → volume float
 - `blocks`: map of block ID → volume float
+
+</details>
 
 Exports (from the Export button) use the same format, but contain only `keyCodes` and `presets`; they have no `activePresets` or `favoritePresets`.

@@ -29,7 +29,8 @@ SoundTweaks is a **client-side only** mod for Fabric and NeoForge. You don't nee
 2. Download `neoforge-soundtweaks-<version>.jar` and put it in your `mods/` folder
 3. Launch the game
 
-Use only the jar that matches your loader.
+> [!IMPORTANT]
+> Use only the jar that matches your loader: `fabric-soundtweaks-<version>.jar` for Fabric, `neoforge-soundtweaks-<version>.jar` for NeoForge.
 
 The mod is active as soon as the game starts. Press **K** (default keybind) to open the sound control screen. A second keybind, **Open Presets Menu**, opens the Presets screen directly; it is unbound by default. Both can be changed in **Options → Controls → Key Binds**.
 

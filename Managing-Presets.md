@@ -69,7 +69,7 @@ Rules:
 
 Example: the preset "Trading Hall" had ID `0` and you want it to be `5`.
 
-```
+```json
 {
   "keyCodes": "sdl",
   "presets": [
@@ -93,6 +93,9 @@ Example: the preset "Trading Hall" had ID `0` and you want it to be `5`.
 
 ### Mistakes to avoid
 
+> [!CAUTION]
+> Duplicate IDs and a missing `"id"` cause real data surprises: presets with the same ID share one active and favorite entry, and a single preset without an `"id"` makes the whole file be read as an old name-keyed file.
+
 - **Two presets with the same ID.** The game does not check for this when it loads the main file, and it does not repair it. Both presets are loaded, but they share one entry in the active and favorite lists: turning one on turns both on, deleting one deletes both, and renaming only affects the first. Give each preset its own ID.
 - **A preset without an `"id"`.** If any preset in the file has no `"id"`, the whole file is read as an old name-keyed file (see below): all IDs are reassigned from `0` in file order, and the active and favorite lists are read as names, so the numbers you wrote there will not match anything and those lists end up empty. Always give every preset an ID.
 - **An ID that is not a whole number** (for example `"abc"` or `1.5`). The file cannot be read correctly and the game reports an error when loading presets. This case is not handled gracefully, so double check your edit.
@@ -102,6 +105,8 @@ Example: the preset "Trading Hall" had ID `0` and you want it to be `5`.
 
 ## Very old files
 
+<details><summary>Details for files from before 1.2.0</summary>
+
 Files from before the ID system (before 1.2.0) are converted automatically the first time they are loaded, and the file is saved again in the current format:
 
 - **Name-keyed files:** presets have no `"id"`, and the active and favorite lists contain preset names. Presets get IDs `0, 1, 2, ...` in file order, and the active and favorite state is carried over by matching names. The favorites order is kept.
@@ -110,3 +115,5 @@ Files from before the ID system (before 1.2.0) are converted automatically the f
 You do not need to do anything for these. After the conversion, everything on this page applies.
 
 Presets from before 1.2.0 that you import (rather than load) also get new IDs automatically, because they have no `"id"`.
+
+</details>

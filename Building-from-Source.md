@@ -11,7 +11,7 @@ No other tools are needed. The Gradle wrapper (Gradle 9.6.0) is included in the 
 
 ## Steps
 
-```
+```bash
 git clone https://github.com/scr0ols/SoundTweaks.git
 cd SoundTweaks
 ./gradlew build
@@ -19,13 +19,13 @@ cd SoundTweaks
 
 On Windows:
 
-```
+```text
 gradlew.bat build
 ```
 
 `build` builds both loaders. The mod jars are at:
 
-```
+```text
 fabric/build/libs/fabric-soundtweaks-<version>.jar
 neoforge/build/libs/neoforge-soundtweaks-<version>.jar
 ```
@@ -34,7 +34,7 @@ For the current release, `<version>` is `1.3.1+26.3`. Use the jar for your loade
 
 To build a single loader:
 
-```
+```bash
 ./gradlew :fabric:build
 ./gradlew :neoforge:build
 ```
@@ -45,7 +45,7 @@ To build a single loader:
 
 To launch a Minecraft client with the mod loaded for testing, pick the loader:
 
-```
+```bash
 ./gradlew :fabric:runClient
 ./gradlew :neoforge:runClient
 ```
@@ -58,7 +58,7 @@ The Fabric run starts with Fabric Loader and Fabric API. The NeoForge run starts
 
 The unit tests live in `common/src/test`. Run them with:
 
-```
+```bash
 ./gradlew test
 ```
 
@@ -68,7 +68,10 @@ The unit tests live in `common/src/test`. Run them with:
 
 The project is split into three Gradle modules: `common`, `fabric` and `neoforge`. Code that does not need a loader API goes in `common`, and each loader module compiles it into its own jar.
 
-```
+<details>
+<summary>Project structure</summary>
+
+```text
 common/
   src/main/java/com/scr0ols/soundtweaks/
     SoundTweaks.java               Shared mod class
@@ -129,6 +132,8 @@ neoforge/
     soundtweaks.mixins.json        Mixin config
     assets/soundtweaks/banner.png
 ```
+
+</details>
 
 ---
 

@@ -1,0 +1,1 @@
+[GitHub](https://github.com/scr0ols/SoundTweaks) | [Issues](https://github.com/scr0ols/SoundTweaks/issues) | [Discussions](https://github.com/scr0ols/SoundTweaks/discussions) | [GPL-3.0](https://github.com/scr0ols/SoundTweaks/blob/main/LICENSE)
