@@ -1,6 +1,6 @@
 # Translations
 
-SoundTweaks ships with built-in translations for 19 languages. The game automatically uses the correct translation based on your in-game language setting — no extra setup needed.
+SoundTweaks ships with built-in translations for 19 languages. The game automatically uses the correct translation based on your in-game language setting. No extra setup is needed.
 
 ---
 
@@ -8,7 +8,7 @@ SoundTweaks ships with built-in translations for 19 languages. The game automati
 
 | Flag | Language | Locale code |
 |:---:|---|:---:|
-| ![US](https://raw.githubusercontent.com/stevenrskelton/flag-icon/master/png/16/country-4x3/us.png) | English (US) — *base language* | `en_us` |
+| ![US](https://raw.githubusercontent.com/stevenrskelton/flag-icon/master/png/16/country-4x3/us.png) | English (US) (*base language*) | `en_us` |
 | ![DE](https://raw.githubusercontent.com/stevenrskelton/flag-icon/master/png/16/country-4x3/de.png) | German | `de_de` |
 | ![ES](https://raw.githubusercontent.com/stevenrskelton/flag-icon/master/png/16/country-4x3/es.png) | Spanish (Spain) | `es_es` |
 | ![MX](https://raw.githubusercontent.com/stevenrskelton/flag-icon/master/png/16/country-4x3/mx.png) | Spanish (Mexico) | `es_mx` |
@@ -35,18 +35,18 @@ SoundTweaks ships with built-in translations for 19 languages. The game automati
 Translation files are plain JSON located at:
 
 ```
-src/main/resources/assets/soundtweaks/lang/<locale>.json
+common/src/main/resources/assets/soundtweaks/lang/<locale>.json
 ```
 
-Each key maps a translation key to its localised string. The `en_us.json` file is the reference — all keys in that file should be present in every other translation.
+Each key maps a translation key to its localised string. The `en_us.json` file is the reference: all keys in that file should be present in every other translation.
 
 **To add or improve a translation:**
 
 1. Fork the repository
 2. Copy `en_us.json` into a new file named `<locale>.json` (using the standard [Minecraft locale code](https://minecraft.wiki/w/Language))
-3. Translate each value — do not change the keys
-4. Open a pull request against the `26.1.2` branch
+3. Translate each value, but do not change the keys
+4. Open a pull request against the repository's default branch (`main`)
 
-If your language is already listed above but has missing or incorrect strings, the same process applies — just edit the existing file.
+If your language is already listed above but has missing or incorrect strings, the same process applies: just edit the existing file.
 
 You can also open a [Discussion](https://github.com/scr0ols/SoundTweaks/discussions) to request a translation for a specific language if you'd prefer not to contribute directly.

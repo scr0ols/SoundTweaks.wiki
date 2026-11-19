@@ -2,18 +2,18 @@
 
 ## Requirements
 
-- **Java 25** or later (must match the toolchain version in `build.gradle`)
+- **Java 25** or later (must match `java_version` in `gradle.properties`, which the Gradle toolchain uses)
 - **Git**
 
-No other tools needed — the Gradle wrapper is included in the repo.
+No other tools are needed. The Gradle wrapper (Gradle 9.6.0) is included in the repo.
 
 ---
 
 ## Steps
 
 ```
-git clone https://github.com/scr0ols/soundtweaks.git
-cd soundtweaks
+git clone https://github.com/scr0ols/SoundTweaks.git
+cd SoundTweaks
 ./gradlew build
 ```
 
@@ -23,60 +23,111 @@ On Windows:
 gradlew.bat build
 ```
 
-The output `.jar` is at:
+`build` builds both loaders. The mod jars are at:
 
 ```
-build/libs/soundtweaks-1.0.0.jar
+fabric/build/libs/fabric-soundtweaks-<version>.jar
+neoforge/build/libs/neoforge-soundtweaks-<version>.jar
 ```
 
-Use the file **without** `-sources` or `-dev` in the name.
+For the current release, `<version>` is `1.3.1+26.3`. Use the jar for your loader, and ignore the ones with `-sources` in the name.
+
+To build a single loader:
+
+```
+./gradlew :fabric:build
+./gradlew :neoforge:build
+```
 
 ---
 
 ## Running in a dev environment
 
-To launch a Minecraft client with the mod loaded for testing:
+To launch a Minecraft client with the mod loaded for testing, pick the loader:
 
 ```
-./gradlew runClient
+./gradlew :fabric:runClient
+./gradlew :neoforge:runClient
 ```
 
-This starts a Minecraft instance with Fabric Loader, Fabric API, and SoundTweaks loaded. A `run/` directory is created at the project root for the game data — separate from your normal `.minecraft`.
+The Fabric run starts with Fabric Loader and Fabric API. The NeoForge run starts with NeoForge. Each loader module keeps its own `run/` directory for the game data, separate from your normal `.minecraft`.
+
+---
+
+## Tests
+
+The unit tests live in `common/src/test`. Run them with:
+
+```
+./gradlew test
+```
 
 ---
 
 ## Project structure
 
-```
-src/
-  main/java/com/scr0ols/soundtweaks/
-    SoundTweaks.java           Mod entry point (ModInitializer)
-    SoundCategory.java         Sound category enum with prefix matching
-    SoundRegistry.java         Registers all game sounds on startup
-    MissingBlockRegistry.java  Block entries not in the sound event registry
-    VolumeConfig.java          Persistent config for sounds and blocks
-    PresetConfig.java          Preset data and persistence
-    VolumeResolver.java        Resolves effective volume at playback time
+The project is split into three Gradle modules: `common`, `fabric` and `neoforge`. Code that does not need a loader API goes in `common`, and each loader module compiles it into its own jar.
 
-  client/java/com/scr0ols/soundtweaks/client/
-    SoundTweaksClient.java     Client init, keybind registration, tick handler
-    SoundDisplayHelper.java    Display name formatting for sounds
+```
+common/
+  src/main/java/com/scr0ols/soundtweaks/
+    SoundTweaks.java               Shared mod class
+    Platform.java                  Loader-supplied facts (config directory)
+    SoundCategory.java             Sound category enum with prefix matching
+    SoundRegistry.java             Registers all game sounds on startup
+    MissingBlockRegistry.java      Block entries not in the sound event registry
+    VolumeConfig.java              Persistent config for sounds and blocks
+    PresetConfig.java              Preset data and persistence
+    VolumeResolver.java            Resolves effective volume at playback time
+    SoundDeduplicationConfig.java  Sound deduplication config
+    ShortcutKeyMigration.java      One-time conversion of saved preset shortcuts from GLFW key codes to SDL scancodes
+    PerfStats.java                 Performance stats
+
+    layout/                        Screen and dialog layout calculations (Rect, MainScreenLayout, PresetsScreenLayout, ...)
+
+  src/client/java/com/scr0ols/soundtweaks/client/
+    ClientLogic.java               Client behaviour shared by every loader (the loader only registers keybinds and forwards events)
+    SoundDisplayHelper.java        Display name formatting for sounds
 
     gui/
-      SoundTweaksScreen.java   Main screen (opened with K)
-      PresetsScreen.java       Preset management screen
-      SoundListWidget.java     Scrollable list of sound/block entries
-      FilterDropdown.java      Reusable category/object dropdown
-      ...                      (slider buttons, preset editor widgets)
+      SoundTweaksScreen.java       Main screen (opened with K)
+      PresetsScreen.java           Preset management screen
+      SoundListWidget.java         Scrollable list of sound/block entries
+      FilterDropdown.java          Reusable category/object dropdown
+      ...                          (slider buttons, preset editor widgets, import dialog)
 
     mixin/
-      SoundEngineMixin.java    Intercepts SoundEngine.play() to apply volume
-      LevelMixin.java          Intercepts block-level sound playback
+      SoundEngineMixin.java        Intercepts SoundEngine.play() to apply volume
+      SoundEngineAccessor.java     Accessor for SoundEngine internals
+      AbstractSoundInstanceMixin.java
+      LevelMixin.java              Intercepts block-level sound playback
 
-src/main/resources/
-  fabric.mod.json
-  soundtweaks.mixins.json
-  assets/soundtweaks/icon.png
+  src/main/resources/assets/soundtweaks/
+    icon.png
+    lang/                          Translation files (en_us.json, pt_pt.json, ...)
+
+  src/test/java/                   Unit tests (layout and shortcut migration)
+
+fabric/
+  src/main/java/com/scr0ols/soundtweaks/fabric/
+    SoundTweaksFabric.java         Fabric main entrypoint
+  src/client/java/com/scr0ols/soundtweaks/fabric/
+    SoundTweaksFabricClient.java   Fabric client entrypoint
+  src/main/resources/
+    fabric.mod.json
+    soundtweaks.mixins.json        Common mixin config (empty list)
+  src/client/resources/
+    soundtweaks.client.mixins.json Client mixin config
+
+neoforge/
+  src/main/java/com/scr0ols/soundtweaks/neoforge/
+    SoundTweaksNeoForge.java       NeoForge entrypoint
+    SoundTweaksNeoForgeClient.java NeoForge client entrypoint
+  src/main/templates/META-INF/
+    neoforge.mods.toml             Mod metadata template, filled in at build time
+  src/main/resources/
+    soundtweaks.mixins.json        Mixin config
+    assets/soundtweaks/banner.png
 ```
 
 ---
