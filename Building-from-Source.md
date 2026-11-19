@@ -83,8 +83,7 @@ src/main/resources/
 
 ## Dependencies
 
-Defined in ['gradle.properties'](https://github.com/scr0ols/SoundTweaks/blob/main/gradle.properties): 
----
+Defined in ['gradle.properties'](https://github.com/scr0ols/SoundTweaks/blob/main/gradle.properties).
 
 ## License
 
