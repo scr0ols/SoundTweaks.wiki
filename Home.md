@@ -1,6 +1,6 @@
 # SoundTweaks Wiki
 
-SoundTweaks is a client-side Fabric mod for Minecraft 26.1.2 that lets you control the volume of individual sounds and blocks independently. Every sound event gets its own slider, and you can save different configurations as named presets.
+SoundTweaks is a client-side Fabric mod for Minecraft 26.3 that lets you control the volume of individual sounds and blocks independently. Every sound event gets its own slider, and you can save different configurations as named presets.
 
 ---
 
